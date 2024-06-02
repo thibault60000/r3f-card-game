@@ -115,7 +115,7 @@ export const MobileController = () => {
                 cardSelectionSelected: {
                   x: (index - Math.floor(cards.length / 2)) * 0.8,
                   y: cardValues[index].y * 0.2,
-                  z: index * 0.2,
+                  //z: index * 0.2,
                   rotateZ: cardValues[index].rotateZ * degToRad(-5),
                   z: cards.length * 0.2,
                   scale: 1.1,

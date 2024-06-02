@@ -16,7 +16,7 @@ const TIME_PLAYER_CHOICE = 10;
 const TIME_PLAYER_ACTION = 5;
 
 export const NB_TURNS = 3;
-const NB_GOLDS = 5;
+const NB_GOLDS = 10;
 const NN_CARDS_PER_PLAYER = 3;
 
 export const GameEngineProvider = ({ children }) => {

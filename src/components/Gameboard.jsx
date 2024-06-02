@@ -57,7 +57,7 @@ export const Gameboard = () => {
         position-y={0.5}
       />
       {shadows}
-      Pile de cartes
+      {/* Pile de cartes */}
       <group
         position-x={3}
         position-z={1}
@@ -97,8 +97,22 @@ export const Gameboard = () => {
           </motion.group>
         ))}
       </group>
+
+      {/* Or du terrain */}
+      {[...Array(golds).keys()].map((index) => (
+        <Gltf
+          key={index}
+          src="/models/coin.glb"
+          position-x={2.35 + ((index + 1) / 3) * 0.4}
+          position-y={0.82}
+          position-z={2 + ((index + 1) % 3) * 0.4}
+          rotation-x={degToRad(-90)}
+          scale={0.4}
+        />
+      ))}
     </group>
   );
 };
 
 useGLTF.preload("/models/cardboard.glb");
+useGLTF.preload("/models/coin.glb");
