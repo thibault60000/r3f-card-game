@@ -8,6 +8,8 @@ import { useThree } from "@react-three/fiber";
 import { useMemo } from "react";
 import { degToRad } from "three/src/math/MathUtils";
 import { useGameEngine } from "../hooks/useGameEngine";
+import { motion } from "framer-motion-3d";
+import { Card } from "./Card";
 
 export const Gameboard = () => {
   const viewport = useThree((state) => state.viewport);
@@ -45,6 +47,7 @@ export const Gameboard = () => {
 
   return (
     <group scale={scalingRatio}>
+      {/* Plateau de jeu */}
       <Gltf
         castShaddow
         src="/models/cardboard.glb"
@@ -54,6 +57,46 @@ export const Gameboard = () => {
         position-y={0.5}
       />
       {shadows}
+      Pile de cartes
+      <group
+        position-x={3}
+        position-z={1}
+        position-y={0.8}
+        rotation-y={degToRad(-90)}
+      >
+        {deck.map((card, index) => (
+          <motion.group
+            key={index}
+            position-y={index * 0.015}
+            rotation-y={index % 2 ? degToRad(2) : 0}
+            animate={
+              phase === "playerAction" && index === deck.length - 1
+                ? "selected"
+                : ""
+            }
+            variants={{
+              selected: {
+                x: -2,
+                y: 1.5,
+                z: -2,
+                rotateY: degToRad(120),
+                scale: 1.5,
+              },
+            }}
+          >
+            <motion.group
+              rotation-x={degToRad(90)}
+              variants={{
+                selected: {
+                  rotateX: degToRad(-45),
+                },
+              }}
+            >
+              <Card type={getCard() || undefined} />
+            </motion.group>
+          </motion.group>
+        ))}
+      </group>
     </group>
   );
 };
