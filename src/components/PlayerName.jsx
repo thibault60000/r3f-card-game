@@ -11,6 +11,7 @@ export const PlayerName = ({
     <Billboard {...props}>
       <Text
         anchorY={"bottom"}
+        outlineWidth={0.02}
         fontSize={fontSize}
         color={color}
         font="/fonts/RobotoSlab-Bold.ttf"

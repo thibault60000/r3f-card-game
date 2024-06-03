@@ -10,10 +10,11 @@ import { degToRad } from "three/src/math/MathUtils";
 import { useGameEngine } from "../hooks/useGameEngine";
 import { motion } from "framer-motion-3d";
 import { Card } from "./Card";
+import { Player } from "./Player";
 
 export const Gameboard = () => {
   const viewport = useThree((state) => state.viewport);
-  const scalingRatio = Math.min(1, viewport.width / 12);
+  const scalingRatio = Math.min(1, viewport.width / 2);
 
   const { deck, golds, players, phase, getCard } = useGameEngine();
   const shadows = useMemo(
@@ -109,6 +110,12 @@ export const Gameboard = () => {
           rotation-x={degToRad(-90)}
           scale={0.4}
         />
+      ))}
+      {/* Joueurs */}
+      {players.map((player, index) => (
+        <group key={player.id}>
+          <Player index={index} player={player} />
+        </group>
       ))}
     </group>
   );

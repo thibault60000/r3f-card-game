@@ -7,11 +7,13 @@ import {
 import { MobileController } from "./MobileController";
 import { isStreamScreen } from "playroomkit";
 import { Gameboard } from "./Gameboard";
+import { degToRad } from "three/src/math/MathUtils";
 
 export const Experience = () => {
   return (
     <>
-      <OrbitControls />
+      {isStreamScreen() && <OrbitControls maxPolarAngle={degToRad(70)} />}
+
       <GizmoHelper alignment="bottom-right" margin={[80, 80]}>
         <GizmoViewport
           axisColors={["red", "green", "blue"]}

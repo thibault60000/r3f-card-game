@@ -18,7 +18,7 @@ function App() {
           fov: 30,
         }}
       >
-        <color attach="background" args={["#ececec"]} />
+        <color attach="background" args={["#FFF"]} />
         <MotionConfig
           transition={{
             type: "spring",

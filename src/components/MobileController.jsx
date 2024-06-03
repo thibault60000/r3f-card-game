@@ -6,6 +6,7 @@ import { motion } from "framer-motion-3d";
 import { degToRad } from "three/src/math/MathUtils";
 import { Character } from "./Character";
 import { PlayerName } from "./PlayerName";
+import { useThree } from "@react-three/fiber";
 
 export const MobileController = () => {
   const me = myPlayer();
@@ -14,6 +15,9 @@ export const MobileController = () => {
   const cards = me.getState("cards") || [];
   const cardValues = generateCardValues(cards.length);
   usePlayersList(true); // forcer le render quand le player change
+
+  const viewport = useThree((state) => state.viewport);
+  const scalingRatio = Math.min(1, viewport.width / 3);
 
   let playerIndex = 0;
 
@@ -45,7 +49,7 @@ export const MobileController = () => {
         resolution={256}
         color="#000000"
       />
-      <group position-z={3.5} position-x={-0.6}>
+      <group scale={scalingRatio} position-z={3.5} position-x={-0.6}>
         {/* Nom du joueur */}
         <PlayerName
           name={me.state.profile.name}
